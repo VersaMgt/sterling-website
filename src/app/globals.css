@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  /* Figma guidelines, 03. Color */
+  --color-midnight: #0d2128;
+  --color-mint: #36d19b;
+  --color-lime-mist: #d8f79a;
+  --color-deep-teal: #08171c;
+  --color-slate-teal: #354a4f;
+  --color-sage: #82938d;
+  --color-sage-deep: #66746f; /* Muted Sage, darkened until small text is readable on light */
+  --color-soft-mint: #a6ebd0;
+  --color-emerald: #168663;
+  --color-warm-lime: #bceb69;
+  --color-cloud: #f4f7f5;
+  --color-pale-grey: #e9eeeb;
+  --color-cool-mist: #e3ebe7;
+  --color-silver: #b9c2be;
+  --color-slate-grey: #596460;
+  --color-graphite: #202625;
+  --color-ink: #151a19;
+  --color-success: #237a55;
+  --color-amber: #b77924;
+  --color-signal: #b83b45;
+
+  /* Values used by the Framer hero */
+  --color-snow: #fafaf9;
+  --color-muted: #a6a09b;
+  --color-coal: #110f0d;
+
+  /* Figma guidelines, 04. Corner Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 32px;
+  --radius-xl: 56px;
+
+  /* Layout switches at the same widths as the Framer site */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --animate-dot-pulse: dot-pulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-bar-wave: bar-wave 2.4s linear infinite reverse;
+}
+
+/* Phones held sideways, and very low windows. */
+@custom-variant short (@media (max-height: 520px) and (orientation: landscape));
+
+/* Registered as a length so the black hole can read it in pixels. */
+@property --hole-lift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@theme inline {
+  /* Manrope second: the Ragonte demo file has no digits or punctuation beyond , and . */
+  --font-heading: var(--font-ragonte), var(--font-manrope), sans-serif;
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  /* 80px on tall phones, as in Figma, and less where height is scarce. */
+  --header-height: clamp(64px, 8.6svh, 80px);
+
+  /* How much of the hero sits below the first screen on phones and tablets: the
+     header pushes it down, and the browser toolbar covers the rest. */
+  --below-fold: calc(var(--header-height) + 100lvh - 100svh);
+
+  /* Side margin of the page, kept clear of the notch when a phone is held sideways. */
+  --gutter: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+
+  /* One design pixel. Framer is drawn at 1512 wide and Figma at 1920, with the
+     same proportions, so sizes grow between the two and hold either side. */
+  --u: clamp(1px, 100vw / 1512, 1.27px);
+}
+
+@media (min-width: 810px) {
+  :root {
+    --header-height: 64px;
+    --gutter: max(40px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --header-height: calc(64 * var(--u));
+  }
+}
+
+html {
+  background: var(--color-midnight);
+  color: var(--color-snow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-coal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--color-snow));
+  outline-offset: 4px;
+}
+
+@utility text-display {
+  font-family: var(--font-heading);
+  font-size: min(48px, 13vw);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+
+  @media (min-width: 810px) {
+    font-size: 72px;
+    line-height: 0.96;
+  }
+
+  @media (min-width: 1200px) {
+    font-size: calc(56px + 40 * var(--u));
+  }
+
+  @media (max-height: 520px) and (orientation: landscape) {
+    font-size: clamp(32px, 12.5vh, 60px);
+  }
+}
+
+@utility text-title {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+
+  @media (min-width: 810px) {
+    font-size: 52px;
+    line-height: 1;
+  }
+
+  @media (min-width: 1200px) {
+    font-size: calc(43px + 11 * var(--u));
+  }
+
+  @media (max-height: 520px) and (orientation: landscape) {
+    font-size: clamp(24px, 9vh, 44px);
+  }
+}
+
+@utility text-lead {
+  font-size: 14.5px;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+
+  @media (min-width: 810px) {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 1200px) {
+    font-size: calc(10.6px + 7.4 * var(--u));
+  }
+}
+
+@utility text-label {
+  font-size: 16px;
+  line-height: 1.5;
+
+  @media (min-width: 1200px) {
+    font-size: max(14px, calc(14 * var(--u)));
+  }
+}
+
+/* Light sections: white on phones and Soft Cloud above, as in Figma. */
+@utility section-light {
+  --focus-ring: var(--color-midnight);
+  position: relative;
+  background: #fff;
+
+  @media (min-width: 810px) {
+    background: var(--color-cloud);
+  }
+}
+
+/* Daylight to deep space. Stops are design pixels, so they stay level with the footer text.
+   Its colours switch where the text changes from dark to light: moving a stop can make text
+   unreadable (keep 4.5:1). */
+@utility footer-fade {
+  background: #fff no-repeat
+    linear-gradient(
+      #fff,
+      #fafcfb 40px,
+      #dee8e5 112px,
+      #bdd1d4 162px,
+      #90b1ba 237px,
+      #66909c 356px,
+      #4c7682 405px,
+      #3a6470 470px,
+      #31535f 537px,
+      #244452 612px,
+      #193741 700px,
+      #142a34 875px,
+      #0f2026 1120px,
+      #0e1519
+    );
+
+  /* The text above the links takes one more line here. */
+  @media (max-width: 399px) {
+    background-position: 0 24px;
+  }
+
+  @media (min-width: 810px) {
+    background: linear-gradient(
+      var(--color-cloud),
+      #dee6e4 39px,
+      #cadadb 79px,
+      #b8c9cf 118px,
+      #a1b8be 167px,
+      #81a1aa 238px,
+      #547986 294px,
+      #477080 374px,
+      #395f6e 462px,
+      #34545f 522px,
+      #24424e 610px,
+      #19363e 708px,
+      #162c35 886px,
+      #0f2026 1122px,
+      #0e1519
+    );
+  }
+
+  @media (min-width: 1200px) {
+    background: linear-gradient(
+      var(--color-cloud),
+      #dee6e4 calc(39 * var(--u)),
+      #cadadb calc(79 * var(--u)),
+      #b8c9cf calc(118 * var(--u)),
+      #a1b8be calc(167 * var(--u)),
+      #81a1aa calc(240 * var(--u)),
+      #658d9b calc(340 * var(--u)),
+      #507685 calc(402 * var(--u)),
+      #395f6e calc(470 * var(--u)),
+      #34545f calc(522 * var(--u)),
+      #24424e calc(610 * var(--u)),
+      #19363e calc(708 * var(--u)),
+      #162c35 calc(886 * var(--u)),
+      #0f2026 calc(1122 * var(--u)),
+      #0e1519
+    );
+  }
+}
+
+@utility section-width {
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  @media (min-width: 1200px) {
+    padding-inline: 0;
+    width: min(calc(1340 * var(--u)), 100% - 80px);
+  }
+}
+
+@keyframes scroll-cue-fall {
+  0% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(46px);
+    opacity: 0;
+  }
+}
+
+@keyframes dot-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(var(--pulse-size, 3.2));
+    opacity: 0;
+  }
+}
+
+/* One wave of the chart in the Project Delivery tag, as the design draws it across five bars. */
+@keyframes bar-wave {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  20% {
+    transform: scaleY(0.66);
+  }
+  40% {
+    transform: scaleY(0.92);
+  }
+  60% {
+    transform: scaleY(1);
+  }
+  80% {
+    transform: scaleY(0.76);
+  }
+}
