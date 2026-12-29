@@ -14,7 +14,7 @@ const ICE: Rgb = [54, 209, 155]; // side spinning towards the viewer
 const VOID: Rgb = [13, 33, 40]; // background
 
 const INTRO_SECONDS = 2.4;
-const STAR_MAP = "/images/star-map.webp";
+const STAR_MAP = `${process.env.NEXT_PUBLIC_BASE_PATH}/images/star-map.webp`;
 
 /** Render resolution and ray steps. Phones get less of both. */
 const QUALITY = {

@@ -15,7 +15,7 @@ export default function NotFound() {
       />
       <h1 className="text-title">{notFound.title}</h1>
       <p className="text-lead text-silver">{notFound.text}</p>
-      <Button href="/" className="mt-2">
+      <Button href={`${process.env.NEXT_PUBLIC_BASE_PATH}/`} className="mt-2">
         {notFound.action}
       </Button>
     </main>

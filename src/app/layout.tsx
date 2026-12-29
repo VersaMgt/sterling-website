@@ -20,16 +20,17 @@ const geistMono = Geist_Mono({
 });
 
 const { title, shareTitle, description } = site.meta;
+const url = process.env.PAGES_URL ?? site.url;
 
 // The sharing image and icons are picked up from the files next to this one.
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL("/", url),
   title: { default: title, template: `%s | ${site.fullName}` },
   description,
   applicationName: site.fullName,
   openGraph: {
     type: "website",
-    url: "/",
+    url,
     locale: "en_GB",
     siteName: site.fullName,
     title: shareTitle,

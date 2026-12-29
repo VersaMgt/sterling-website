@@ -8,7 +8,7 @@ import { HeroDive } from "@/components/sections/HeroDive";
 import { Strategy } from "@/components/sections/Strategy";
 import { structuredData } from "@/content/structuredData";
 
-export const metadata: Metadata = {
+const live: Metadata = {
   alternates: { canonical: "/" },
   // Lets search results show a large image and as much text as they like.
   robots: {
@@ -19,6 +19,11 @@ export const metadata: Metadata = {
     "max-video-preview": -1,
   },
 };
+
+/** The GitHub Pages preview stays out of search results. */
+export const metadata: Metadata = process.env.PAGES_URL
+  ? { robots: { index: false, follow: false } }
+  : live;
 
 export default function Home() {
   return (
